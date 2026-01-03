@@ -2,10 +2,9 @@ name: RDP
 
 on:
   workflow_dispatch:
-
 jobs:
   secure-rdp:
-    runs-on: windows-latest
+    runs-on: tenki-standard-large-plus-16c-32g
     timeout-minutes: 3600
 
     steps:
@@ -85,7 +84,8 @@ jobs:
               exit 1
           }
           echo "TAILSCALE_IP=$tsIP" >> $env:GITHUB_ENV
-      
+
+
       - name: Verify RDP Accessibility
         run: |
           Write-Host "Tailscale IP: $env:TAILSCALE_IP"
